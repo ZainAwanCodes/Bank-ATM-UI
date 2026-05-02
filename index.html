@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBank ATM | Secure Self-Service Banking</title>
+  <meta name="description" content="NexaBank ATM – Secure, Fast, and Reliable Self-Service Banking Terminal" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ATM Machine Outer Shell -->
+  <div class="atm-room">
+    <div class="atm-machine" id="atmMachine">
+
+      <!-- Top Brand Bar -->
+      <div class="atm-top-bar">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="#00d4ff" stroke-width="2"/>
+              <path d="M12 20 Q20 10 28 20 Q20 30 12 20Z" fill="#00d4ff" opacity="0.7"/>
+              <circle cx="20" cy="20" r="4" fill="#00d4ff"/>
+            </svg>
+          </div>
+          <span class="brand-name">NexaBank</span>
+        </div>
+        <div class="atm-status">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-text" id="statusText">ONLINE</span>
+        </div>
+        <div class="network-info">
+          <span>VISA / MASTERCARD / RUPAY</span>
+        </div>
+      </div>
+
+      <!-- Screen Bezel -->
+      <div class="screen-bezel">
+        <div class="screen-inner">
+          <!-- Camera & Sensors Row -->
+          <div class="screen-sensors">
+            <div class="camera-dot"></div>
+            <div class="sensor-bar"></div>
+          </div>
+
+          <!-- Main ATM Screen -->
+          <div class="atm-screen" id="atmScreen">
+
+            <!-- ───────── SCREEN: WELCOME ───────── -->
+            <div class="screen-panel active" id="screen-welcome">
+              <div class="welcome-bg">
+                <div class="welcome-particles"></div>
+                <div class="welcome-content">
+                  <div class="welcome-bank-logo">
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <circle cx="40" cy="40" r="36" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+                      <circle cx="40" cy="40" r="28" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                      <path d="M24 40 Q40 20 56 40 Q40 60 24 40Z" fill="#00d4ff" opacity="0.8"/>
+                      <circle cx="40" cy="40" r="7" fill="#00d4ff"/>
+                    </svg>
+                  </div>
+                  <h1 class="welcome-title">NexaBank</h1>
+                  <p class="welcome-subtitle">AUTOMATED TELLER MACHINE</p>
+                  <div class="welcome-divider"></div>
+                  <p class="welcome-tagline">Your Trusted Banking Partner</p>
+                  <div class="welcome-datetime" id="welcomeDatetime"></div>
+                  <div class="insert-card-anim">
+                    <div class="card-icon">
+                      <div class="card-chip"></div>
+                      <div class="card-lines">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </div>
+                    <p class="insert-text">Tap anywhere to begin</p>
+                  </div>
+                  <div class="security-badges">
+                    <span class="badge">🔒 256-bit SSL</span>
+                    <span class="badge">🛡️ PCI DSS</span>
+                    <span class="badge">✓ ISO 9001</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: LOGIN ───────── -->
+            <div class="screen-panel" id="screen-login">
+              <div class="screen-header">
+                <div class="header-icon">👤</div>
+                <h2>Account Verification</h2>
+                <p class="screen-subtitle">Please enter your credentials securely</p>
+              </div>
+              <div class="screen-body">
+                <div class="input-group" id="ig-name">
+                  <label class="input-label">
+                    <span class="label-icon">👤</span> Account Holder Name
+                  </label>
+                  <div class="input-wrapper">
+                    <input type="text" id="inp-name" class="atm-input" placeholder="Enter full name" autocomplete="off" maxlength="60"/>
+                    <div class="input-glow"></div>
+                  </div>
+                  <span class="input-error" id="err-name"></span>
+                </div>
+                <div class="input-group" id="ig-accno">
+                  <label class="input-label">
+                    <span class="label-icon">💳</span> Account Number (16-digit)
+                  </label>
+                  <div class="input-wrapper">
+                    <input type="text" id="inp-accno" class="atm-input" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off" maxlength="19"/>
+                    <div class="input-glow"></div>
+                  </div>
+                  <span class="input-error" id="err-accno"></span>
+                </div>
+                <div class="input-group" id="ig-pin">
+                  <label class="input-label">
+                    <span class="label-icon">🔐</span> PIN / Password
+                  </label>
+                  <div class="input-wrapper pin-wrapper">
+                    <input type="password" id="inp-pin" class="atm-input" placeholder="Enter PIN" autocomplete="off" maxlength="12"/>
+                    <button class="toggle-pin" id="togglePin" title="Show/Hide PIN">👁</button>
+                    <div class="input-glow"></div>
+                  </div>
+                  <span class="input-error" id="err-pin"></span>
+                </div>
+                <div class="atm-btn-row">
+                  <button class="atm-btn btn-primary" id="btn-login">
+                    <span class="btn-icon">🔓</span>
+                    <span>Verify &amp; Login</span>
+                    <div class="btn-shine"></div>
+                  </button>
+                </div>
+                <div class="login-info-row">
+                  <div class="demo-accounts">
+                    <p class="demo-label">💡 Demo Accounts:</p>
+                    <div class="demo-chips">
+                      <span class="demo-chip" data-name="Aryan Sharma" data-acc="4532 1548 3698 7412" data-pin="1234">Aryan Sharma</span>
+                      <span class="demo-chip" data-name="Priya Mehta" data-acc="5412 7534 9812 3456" data-pin="5678">Priya Mehta</span>
+                      <span class="demo-chip" data-name="Rahul Verma" data-acc="3782 8224 6310 0051" data-pin="9012">Rahul Verma</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="login-attempts-bar" id="attemptsBar">
+                <div class="attempts-fill" id="attemptsFill"></div>
+                <span class="attempts-text" id="attemptsText"></span>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: MAIN MENU ───────── -->
+            <div class="screen-panel" id="screen-menu">
+              <div class="screen-header menu-header">
+                <div class="user-greeting">
+                  <div class="user-avatar" id="userAvatar">A</div>
+                  <div class="user-info">
+                    <p class="user-hello">Welcome back,</p>
+                    <h2 class="user-name" id="displayName">Aryan Sharma</h2>
+                  </div>
+                </div>
+                <div class="session-timer">
+                  <div class="timer-icon">⏱</div>
+                  <span id="sessionTimer">05:00</span>
+                </div>
+              </div>
+              <div class="menu-grid">
+                <button class="menu-card" id="btn-fastcash">
+                  <div class="menu-card-bg"></div>
+                  <div class="menu-icon-wrap">
+                    <span class="menu-icon">⚡</span>
+                  </div>
+                  <span class="menu-label">Fast Cash</span>
+                  <span class="menu-desc">Quick preset amounts</span>
+                  <div class="menu-arrow">→</div>
+                </button>
+                <button class="menu-card" id="btn-withdraw">
+                  <div class="menu-card-bg"></div>
+                  <div class="menu-icon-wrap">
+                    <span class="menu-icon">💵</span>
+                  </div>
+                  <span class="menu-label">Cash Withdrawal</span>
+                  <span class="menu-desc">Custom amount</span>
+                  <div class="menu-arrow">→</div>
+                </button>
+                <button class="menu-card" id="btn-deposit">
+                  <div class="menu-card-bg"></div>
+                  <div class="menu-icon-wrap">
+                    <span class="menu-icon">🏦</span>
+                  </div>
+                  <span class="menu-label">Cash Deposit</span>
+                  <span class="menu-desc">Add funds to account</span>
+                  <div class="menu-arrow">→</div>
+                </button>
+                <button class="menu-card" id="btn-balance">
+                  <div class="menu-card-bg"></div>
+                  <div class="menu-icon-wrap">
+                    <span class="menu-icon">📊</span>
+                  </div>
+                  <span class="menu-label">Balance Enquiry</span>
+                  <span class="menu-desc">View your balance</span>
+                  <div class="menu-arrow">→</div>
+                </button>
+                <button class="menu-card menu-card-exit" id="btn-exit">
+                  <div class="menu-card-bg"></div>
+                  <div class="menu-icon-wrap">
+                    <span class="menu-icon">🚪</span>
+                  </div>
+                  <span class="menu-label">Exit / Logout</span>
+                  <span class="menu-desc">End session</span>
+                  <div class="menu-arrow">→</div>
+                </button>
+              </div>
+              <div class="menu-footer">
+                <span>Last login: <strong id="lastLogin">Today</strong></span>
+                <span class="separator">|</span>
+                <span>Branch: <strong>Main Branch</strong></span>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: FAST CASH ───────── -->
+            <div class="screen-panel" id="screen-fastcash">
+              <div class="screen-header">
+                <div class="header-icon">⚡</div>
+                <h2>Fast Cash</h2>
+                <p class="screen-subtitle">Select a preset withdrawal amount</p>
+              </div>
+              <div class="screen-body">
+                <div class="fastcash-grid">
+                  <button class="fastcash-btn" data-amount="500"><span class="fc-currency">₹</span>500</button>
+                  <button class="fastcash-btn" data-amount="1000"><span class="fc-currency">₹</span>1,000</button>
+                  <button class="fastcash-btn" data-amount="2000"><span class="fc-currency">₹</span>2,000</button>
+                  <button class="fastcash-btn" data-amount="5000"><span class="fc-currency">₹</span>5,000</button>
+                  <button class="fastcash-btn" data-amount="10000"><span class="fc-currency">₹</span>10,000</button>
+                  <button class="fastcash-btn" data-amount="20000"><span class="fc-currency">₹</span>20,000</button>
+                </div>
+                <div class="fc-balance-preview">
+                  Available Balance: <strong id="fcBalance">₹0.00</strong>
+                </div>
+              </div>
+              <div class="screen-actions">
+                <button class="atm-btn btn-secondary" id="btn-fastcash-back">← Back</button>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: WITHDRAWAL ───────── -->
+            <div class="screen-panel" id="screen-withdraw">
+              <div class="screen-header">
+                <div class="header-icon">💵</div>
+                <h2>Cash Withdrawal</h2>
+                <p class="screen-subtitle">Enter the amount you want to withdraw</p>
+              </div>
+              <div class="screen-body">
+                <div class="amount-display-wrap">
+                  <div class="amount-display">
+                    <span class="amount-currency">₹</span>
+                    <span class="amount-value" id="withdrawDisplay">0</span>
+                  </div>
+                  <p class="amount-hint">Use the numpad below</p>
+                </div>
+                <div class="numpad">
+                  <button class="numpad-btn" data-val="1">1</button>
+                  <button class="numpad-btn" data-val="2">2</button>
+                  <button class="numpad-btn" data-val="3">3</button>
+                  <button class="numpad-btn" data-val="4">4</button>
+                  <button class="numpad-btn" data-val="5">5</button>
+                  <button class="numpad-btn" data-val="6">6</button>
+                  <button class="numpad-btn" data-val="7">7</button>
+                  <button class="numpad-btn" data-val="8">8</button>
+                  <button class="numpad-btn" data-val="9">9</button>
+                  <button class="numpad-btn numpad-clear" data-val="C">C</button>
+                  <button class="numpad-btn" data-val="0">0</button>
+                  <button class="numpad-btn numpad-del" data-val="⌫">⌫</button>
+                </div>
+                <div class="avail-balance-row">
+                  Available: <strong id="withdrawBalance">₹0.00</strong>
+                </div>
+              </div>
+              <div class="screen-actions">
+                <button class="atm-btn btn-secondary" id="btn-withdraw-back">← Cancel</button>
+                <button class="atm-btn btn-primary" id="btn-withdraw-confirm">
+                  <span>Withdraw</span>
+                  <div class="btn-shine"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: DEPOSIT ───────── -->
+            <div class="screen-panel" id="screen-deposit">
+              <div class="screen-header">
+                <div class="header-icon">🏦</div>
+                <h2>Cash Deposit</h2>
+                <p class="screen-subtitle">Enter the amount you want to deposit</p>
+              </div>
+              <div class="screen-body">
+                <div class="amount-display-wrap">
+                  <div class="amount-display deposit-display">
+                    <span class="amount-currency">₹</span>
+                    <span class="amount-value" id="depositDisplay">0</span>
+                  </div>
+                  <p class="amount-hint">Use the numpad below</p>
+                </div>
+                <div class="numpad">
+                  <button class="numpad-btn" data-val="1">1</button>
+                  <button class="numpad-btn" data-val="2">2</button>
+                  <button class="numpad-btn" data-val="3">3</button>
+                  <button class="numpad-btn" data-val="4">4</button>
+                  <button class="numpad-btn" data-val="5">5</button>
+                  <button class="numpad-btn" data-val="6">6</button>
+                  <button class="numpad-btn" data-val="7">7</button>
+                  <button class="numpad-btn" data-val="8">8</button>
+                  <button class="numpad-btn" data-val="9">9</button>
+                  <button class="numpad-btn numpad-clear" data-val="C">C</button>
+                  <button class="numpad-btn" data-val="0">0</button>
+                  <button class="numpad-btn numpad-del" data-val="⌫">⌫</button>
+                </div>
+              </div>
+              <div class="screen-actions">
+                <button class="atm-btn btn-secondary" id="btn-deposit-back">← Cancel</button>
+                <button class="atm-btn btn-success" id="btn-deposit-confirm">
+                  <span>Deposit</span>
+                  <div class="btn-shine"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: BALANCE ───────── -->
+            <div class="screen-panel" id="screen-balance">
+              <div class="screen-header">
+                <div class="header-icon">📊</div>
+                <h2>Balance Enquiry</h2>
+                <p class="screen-subtitle">Your account summary</p>
+              </div>
+              <div class="screen-body">
+                <div class="balance-card">
+                  <div class="balance-card-header">
+                    <span>Available Balance</span>
+                    <div class="balance-card-logo">NexaBank</div>
+                  </div>
+                  <div class="balance-amount">
+                    <span class="bal-currency">₹</span>
+                    <span class="bal-value" id="balanceDisplay">0.00</span>
+                  </div>
+                  <div class="balance-card-footer">
+                    <div class="bal-acc">
+                      <span class="bal-label">Account</span>
+                      <span class="bal-data" id="balAccDisplay">**** **** **** ****</span>
+                    </div>
+                    <div class="bal-name">
+                      <span class="bal-label">Holder</span>
+                      <span class="bal-data" id="balNameDisplay">—</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="recent-tx" id="recentTx">
+                  <h3 class="tx-heading">Recent Transactions</h3>
+                  <div class="tx-list" id="txList">
+                    <p class="tx-empty">No transactions yet.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="screen-actions">
+                <button class="atm-btn btn-secondary" id="btn-balance-back">← Back</button>
+                <button class="atm-btn btn-outline" id="btn-balance-receipt">🧾 Print Receipt</button>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: PROCESSING ───────── -->
+            <div class="screen-panel" id="screen-processing">
+              <div class="processing-container">
+                <div class="processing-spinner">
+                  <div class="spin-ring ring1"></div>
+                  <div class="spin-ring ring2"></div>
+                  <div class="spin-ring ring3"></div>
+                  <div class="spin-icon" id="procIcon">💳</div>
+                </div>
+                <h2 class="processing-title" id="procTitle">Processing...</h2>
+                <p class="processing-sub" id="procSub">Please wait. Do not remove your card.</p>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: SUCCESS ───────── -->
+            <div class="screen-panel" id="screen-success">
+              <div class="success-container">
+                <div class="success-anim">
+                  <div class="success-circle">
+                    <svg viewBox="0 0 60 60" class="check-svg">
+                      <circle cx="30" cy="30" r="28" stroke="#00ff88" stroke-width="2" fill="none" class="check-circle-path"/>
+                      <polyline points="16,30 26,40 44,22" stroke="#00ff88" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="check-mark-path"/>
+                    </svg>
+                  </div>
+                </div>
+                <h2 class="success-title" id="successTitle">Transaction Successful!</h2>
+                <p class="success-msg" id="successMsg">Your request has been processed.</p>
+                <div class="success-detail" id="successDetail"></div>
+                <div class="screen-actions success-actions">
+                  <button class="atm-btn btn-outline" id="btn-print-receipt">🧾 Print Receipt</button>
+                  <button class="atm-btn btn-primary" id="btn-another">
+                    <span>Another Transaction</span>
+                    <div class="btn-shine"></div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ───────── SCREEN: THANK YOU ───────── -->
+            <div class="screen-panel" id="screen-thankyou">
+              <div class="thankyou-container">
+                <div class="ty-wave-top"></div>
+                <div class="ty-content">
+                  <div class="ty-icon">
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <circle cx="40" cy="40" r="36" stroke="#00d4ff" stroke-width="2"/>
+                      <path d="M24 40 Q40 20 56 40 Q40 60 24 40Z" fill="#00d4ff" opacity="0.8"/>
+                      <circle cx="40" cy="40" r="7" fill="#fff"/>
+                    </svg>
+                  </div>
+                  <h2 class="ty-title">Thank You!</h2>
+                  <p class="ty-name" id="tyName">Aryan Sharma</p>
+                  <p class="ty-msg">for using <strong>NexaBank ATM</strong></p>
+                  <p class="ty-submsg">Your session has been securely ended.</p>
+                  <div class="ty-tips">
+                    <p>🔒 Please collect your card</p>
+                    <p>📱 Download NexaBank App for 24/7 banking</p>
+                    <p>☎️ Helpline: 1800-XXX-XXXX (Toll Free)</p>
+                  </div>
+                  <div class="ty-redirect">Redirecting in <span id="tyCountdown">5</span>s...</div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /atm-screen -->
+        </div><!-- /screen-inner -->
+      </div><!-- /screen-bezel -->
+
+      <!-- ATM Bottom Panel -->
+      <div class="atm-bottom">
+        <div class="bottom-slots">
+          <div class="slot card-slot">
+            <div class="slot-label">CARD SLOT</div>
+            <div class="slot-opening"></div>
+          </div>
+          <div class="slot cash-slot">
+            <div class="slot-label">CASH</div>
+            <div class="slot-opening cash-opening"></div>
+          </div>
+          <div class="slot receipt-slot">
+            <div class="slot-label">RECEIPT</div>
+            <div class="slot-opening"></div>
+          </div>
+        </div>
+        <div class="atm-footer-brand">
+          <span>NexaBank © 2026</span>
+          <span class="footer-sep">|</span>
+          <span>24/7 Secure Banking</span>
+          <span class="footer-sep">|</span>
+          <span>Powered by NexaPay™</span>
+        </div>
+      </div>
+
+    </div><!-- /atm-machine -->
+  </div><!-- /atm-room -->
+
+  <!-- ───────── RECEIPT MODAL ───────── -->
+  <div class="receipt-overlay" id="receiptOverlay">
+    <div class="receipt-modal" id="receiptModal">
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="receipt-logo-area">
+          <div class="rec-logo">NexaBank</div>
+          <div class="rec-tagline">Your Trusted Banking Partner</div>
+          <div class="rec-branch">Branch: Main Branch, City Centre</div>
+          <div class="rec-atm">ATM ID: NXB-ATM-2026-001</div>
+        </div>
+        <div class="receipt-divider-dotted"></div>
+        <div class="receipt-body" id="receiptBody">
+          <!-- Filled by JS -->
+        </div>
+        <div class="receipt-divider-dotted"></div>
+        <div class="receipt-footer">
+          <p>Thank you for banking with NexaBank!</p>
+          <p>Helpline: 1800-XXX-XXXX (24/7 Toll Free)</p>
+          <p>www.nexabank.com</p>
+          <div class="receipt-barcode">
+            <div class="barcode-lines"></div>
+            <span class="barcode-num" id="receiptBarcodeNum"></span>
+          </div>
+        </div>
+      </div>
+      <div class="receipt-actions">
+        <button class="rec-btn rec-close" id="btn-close-receipt">✕ Close</button>
+        <button class="rec-btn rec-download" id="btn-download-receipt">⬇ Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span class="toast-msg" id="toastMsg">Success</span>
+  </div>
+
+  <!-- Cash Dispensing Animation -->
+  <div class="cash-dispense-overlay" id="cashDispenseOverlay">
+    <div class="cash-bundle">
+      <div class="cash-note n1"></div>
+      <div class="cash-note n2"></div>
+      <div class="cash-note n3"></div>
+      <div class="cash-note n4"></div>
+      <div class="cash-note n5"></div>
+    </div>
+    <p class="dispense-text">Please collect your cash</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
